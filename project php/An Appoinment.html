@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment - Jewellery Management</title>
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* General Body and Page Layout */
+        body {
+            background-color: #1f242d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #f0f2f5;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: color 0.3s, background-color 0.3s;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: #1f242d;
+            background-color: #f0f2f5;
+        }
+
+        hr {
+            width: 80%;
+            border: none;
+            height: 1px;
+            background-color: #4a5568;
+            margin: 20px 0;
+        }
+
+        /* Appointment Form Specific Styling */
+        .appointment-container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        h2 {
+            color: #f0f2f5;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="time"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #718096;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: #2d3748;
+            color: #f0f2f5;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #63b3ed;
+            box-shadow: 0 0 10px rgba(99, 179, 237, 0.5);
+        }
+        
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px 20px;
+            background-color: #48bb78;
+            color: #1f242d;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        input[type="submit"]:hover {
+            transform: scale(1.02);
+            background-color: #38a169;
+        }
+        
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: #f0f2f5;
+            margin: 0 10px;
+            font-size: 1.5em;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #226ca9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jewellery Management</h1>
+    <nav class="navbar">
+        <a href="login.html">Login & Sign-up</a>
+        <a href="An Appoinment.html" class="active">An Appointment</a>
+        <a href="View Collection.html">View Collection</a>
+        <a href="Contact.html">Contact us</a>
+    </nav>
+    <hr>
+    
+    <div class="appointment-container">
+        <h2>Book Your Appointment</h2>
+        <form  onsubmit="book()">
+            <label for="full-name">Full Name:</label>
+            <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+            <label for="date">Preferred Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Preferred Time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="reason">Reason for Appointment:</label>
+            <select id="reason" name="reason" required>
+                <option value="" disabled selected>Select a reason</option>
+                <option value="view-collection">View Collection</option>
+                <option value="custom-design">Custom Jewellery Design</option>
+                <option value="repair">Repair/Maintenance</option>
+                <option value="consultation">General Consultation</option>
+            </select>
+
+            <input type="submit" value="Book Appointment"  id="s">
+        </form>
+    </div>
+    <footer style="margin-top: 40px; width: 100%; text-align: center; padding: 20px; background-color: rgba(0,0,0,0.2); border-top: 1px solid #4a5568; color: #f0f2f5;">
+        <p>&copy; 2025 Jewellery Management. All rights reserved.</p>
+        <p>Designed by A.a Devloper</p>
+         <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    </footer>
+
+
+
+    <script>
+        function book(){
+            let username = document.getElementById("full-name").value;
+            document.getElementById("s").innerHTML=alert("Book Appointment " +username);
+            
+
+        }
+    </script>
+</body>
+</html>

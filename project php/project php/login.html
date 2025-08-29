@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Jewellery Management</title>
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+       
+        body {
+            background-color: #1f242d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* navbar style */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #f0f2f5;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: color 0.3s, background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: #1f242d;
+            background-color: #f0f2f5;
+        }
+
+        hr {
+            width: 80%;
+            border: none;
+            height: 1px;
+            background-color: #4a5568;
+            margin: 20px 0;
+        }
+
+        /* Main Content Container and Form */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 50px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .form-container {
+            width: 450px;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        h4 {
+            color: #f0f2f5;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="Email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #718096;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: #2d3748;
+            color: #f0f2f5;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"]:focus,
+        input[type="Email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #63b3ed;
+            box-shadow: 0 0 10px rgba(99, 179, 237, 0.5);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .login-btn {
+            background-color: #48bb78;
+            color: #1f242d;
+            font-weight: bold;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .links-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .links-container a {
+            color: #63b3ed;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .links-container a:hover {
+            color: #90cdf4;
+            text-decoration: underline;
+        }
+
+        .dis {
+            width: 270px;
+            padding: 40px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dis h4 {
+            font-style: normal;
+            margin-bottom: 10px;
+        }
+
+        .dis h5 {
+            color: #f0f2f5;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .image-container {
+            margin-top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .jewellery-img {
+            max-width: 88%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .form-container, .dis {
+                width: 90%;
+                margin-bottom: 20px;
+            }
+        }
+
+         .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: #f0f2f5;
+            margin: 0 10px;
+            font-size: 1.5em;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #226ca9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jewellery Management</h1>
+    <nav class="navbar">
+        <a href="login.html" class="active">Login & Sign up</a>
+        
+    </nav>
+    <hr>
+    
+    <div class="main-container">
+        <div class="form-container">
+            <h4>User Login</h4>
+            <form name="f1" onsubmit="return login()">
+                <label for="full-name">Full Name:</label>
+                <input type="text" name="name" id="full-name" placeholder="Enter your full name">
+
+                <label for="email">Email:</label>
+                <input type="Email" name="Email" id="email" placeholder="Enter your email address">
+
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password">
+                
+                <div class="links-container">
+                    <a href="#">Forgot Password?</a>
+                    <a href="admin.html">Sign Up</a>
+                </div>
+                
+                <div class="button-group">
+                    <input type="submit" value="Log-in" class="login-btn">
+                </div>
+            </form>
+        </div>
+
+        <div class="dis">
+             <div class="image-container">
+                <img src="https://image.hm.com/assets/hm/c3/50/c350af3bd3935dce78d21c60160a8f91bac93601.jpg?imwidth=1260" alt="Jewellery Rings" class="jewellery-img">
+            </div>
+            <h3>Emerald Gemstone Bracelet <br>RS.50,000<br></h3>
+          
+        </div>
+    </div>
+
+    <footer style="margin-top: 40px; width: 100%; text-align: center; padding: 20px; background-color: rgba(0,0,0,0.2); border-top: 1px solid #4a5568; color: #f0f2f5;">
+        <p>&copy; 2025 Jewellery Management. All rights reserved.</p>
+        <p>Designed by A.a devoloper</p>
+         <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    </footer>
+    
+
+    <script>
+        
+         function login(){
+        const name = f1.name.value.trim();
+        const email = f1.Email.value.trim();
+        const password = f1.password.value.trim();
+
+        if(name === ""){
+            alert("Please Fill The Name Field");
+            return false;
+        }
+
+        if(email === ""){
+            alert("Please Fill The Email Field");
+            return false;
+        }
+
+        if(password === ""){
+            alert("Please Fill The Password Field");
+            return false;
+        }
+
+        alert("Login Successful!"+name );
+        // Redirect to View Collection page
+        window.location.href = "View Collection.html";
+        return false; // Prevent actual form submission
+    }
+
+
+    </script>
+</body>
+</html>
